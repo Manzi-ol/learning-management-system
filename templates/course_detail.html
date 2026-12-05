@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>{{ course.title }}</h1><p class="muted">{{ course.instructor }} - {{ course.get_level_display }}</p></div>
+<a class="btn" href="/courses/">Back to courses</a></div>
+<div class="card"><p>{{ course.description|default:"No description yet." }}</p></div>
+<div class="card"><div class="head"><h2>Lessons</h2><a class="btn" href="/courses/{{ course.slug }}/lessons/new/">Add lesson</a></div>
+<table><thead><tr><th>#</th><th>Lesson</th><th>Minutes</th></tr></thead><tbody>
+{% for lesson in lessons %}<tr><td>{{ lesson.order }}</td><td>{{ lesson.title }}</td><td>{{ lesson.duration_min }}</td></tr>
+{% empty %}<tr><td colspan="3">No lessons yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>Enroll a student</h2>
+<form method="post" action="/courses/{{ course.slug }}/enroll/" class="inline">{% csrf_token %}
+<select name="student">{% for student in students %}<option value="{{ student.pk }}">{{ student.name }}</option>{% endfor %}</select>
+<button class="btn primary" type="submit">Enroll</button></form></div>
+<div class="card"><h2>Enrolled students</h2>
+<table><thead><tr><th>Student</th><th>Progress</th><th></th></tr></thead><tbody>
+{% for enrollment in enrollments %}<tr><td>{{ enrollment.student.name }}</td><td>{{ enrollment.percent }}%</td>
+<td><a href="/learn/{{ enrollment.pk }}/">Open learning page</a></td></tr>
+{% empty %}<tr><td colspan="3">Nobody enrolled yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

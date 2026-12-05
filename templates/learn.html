@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>{{ enrollment.course.title }}</h1>
+<p class="muted">{{ enrollment.student.name }} - {{ done }} of {{ total }} lessons complete</p></div>
+<a class="btn" href="/students/{{ enrollment.student.pk }}/">Student profile</a></div>
+<div class="card"><div class="bar"><span style="width: {{ percent }}%"></span></div>
+<p class="muted">{{ percent }}% complete</p></div>
+<div class="card"><h2>Lessons</h2>
+<table><thead><tr><th>#</th><th>Lesson</th><th>Minutes</th><th>Status</th><th></th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.lesson.order }}</td><td>{{ row.lesson.title }}</td><td>{{ row.lesson.duration_min }}</td>
+<td>{% if row.done %}Completed{% else %}Not started{% endif %}</td>
+<td><form method="post" action="/learn/{{ enrollment.pk }}/lessons/{{ row.lesson.pk }}/toggle/">{% csrf_token %}
+<button class="btn" type="submit">{% if row.done %}Mark incomplete{% else %}Mark complete{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="5">This course has no lessons yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
